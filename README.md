@@ -3,9 +3,15 @@
 第三节课「轮廓面积与外接矩形」的考核项目：把静态图像的红蓝颜色分割扩展为**逐帧视频处理**，
 在每一帧中用与目标颜色一致的矩形框标注红色、蓝色方块，并输出可复核的标注视频。
 
-- 输入：`input/final_assessment_red_blue.mp4`（1920×1080，30.006 FPS，356 帧，约 11.86 s）
-- 输出：`result/red_blue_annotated.mp4`（帧率、分辨率与输入一致）+ 3 张结果样图
+- 输入：`input/final_assessment_red_blue.mp4`（1920×1080，30.006 FPS，356 帧，约 11.86 s，25.7 MB）
+  —— 原始视频未纳入 Git 仓库，从课程平台下载后放入 `input/` 即可复现
+- 输出：**[result/red_blue_annotated.mp4](result/red_blue_annotated.mp4)**（25.3 MB，已随仓库提交，点开即可播放）
+  + 3 张结果样图
 - 环境：Ubuntu 22.04 LTS + OpenCV 4.5.4 + CMake 3.22 + g++ 11（C++17）
+
+![第 338 帧标注结果](result/keyframe_result.jpg)
+
+<p align="center">第 338 帧：红框套红色方块，蓝框套蓝色方块，掩码与框逐帧重算</p>
 
 ## 一、目录结构
 
@@ -15,7 +21,7 @@
 ├── README.md
 ├── .gitignore
 ├── input/
-│   └── final_assessment_red_blue.mp4     # 考核视频（只读输入）
+│   └── final_assessment_red_blue.mp4     # 考核视频（只读输入，未纳入仓库，需自行放入）
 ├── src/
 │   ├── main.cpp                          # 入口：参数解析、逐帧流程、统计与错误提示
 │   ├── config/
@@ -135,14 +141,14 @@ cmake --build build --parallel "$(nproc)"
 无目标帧数        : 0
 ```
 
-结果文件：
+结果文件（均已提交到本仓库，点击文件名即可在 GitHub 上直接查看或播放）：
 
 | 文件 | 内容 |
 |---|---|
-| `result/red_blue_annotated.mp4` | 356 帧全部标注，30.006 FPS、1920×1080，时长与输入一致（约 11.86 s） |
-| `result/red_mask_sample.png` | 第 338 帧红色掩码（低端 + 高端 OR 并做形态学去噪） |
-| `result/blue_mask_sample.png` | 第 338 帧蓝色掩码 |
-| `result/keyframe_result.jpg` | 第 338 帧标注结果图，红蓝方块同时完整入画 |
+| [result/red_blue_annotated.mp4](result/red_blue_annotated.mp4) | 356 帧全部标注，30.006 FPS、1920×1080，时长与输入一致（约 11.86 s），25.3 MB |
+| [result/red_mask_sample.png](result/red_mask_sample.png) | 第 338 帧红色掩码（低端 + 高端 OR 并做形态学去噪） |
+| [result/blue_mask_sample.png](result/blue_mask_sample.png) | 第 338 帧蓝色掩码 |
+| [result/keyframe_result.jpg](result/keyframe_result.jpg) | 第 338 帧标注结果图，红蓝方块同时完整入画 |
 
 三张样图统一取第 338 帧（时间轴 95%），是为了让「原图 / 红掩码 / 蓝掩码 / 标注图」四者逐像素对应，
 便于评审直接对照；其余抽查点（5%、25%、50%、75%）的统计已打印在终端。
@@ -179,5 +185,8 @@ cmake --build build --parallel "$(nproc)"
 ## 八、可复现性说明
 
 - 所有路径均为相对路径；`input/` 与 `result/` 相对项目根目录解析，可在任意目录编译运行。
+- 仓库内容 = 源码 + 说明 + 结果（含成果视频），可克隆即跑；`input/` 里的 25.7 MB 原始视频
+  未纳入仓库（GitHub 对大文件不友好），按第一节说明放入即可完整复现。
 - 不提交 `build/`、编译缓存与临时文件；`.gitignore` 已排除构建产物。
+- 若确需把原始视频也纳入仓库：`git add -f input/final_assessment_red_blue.mp4`（未超过 100 MB 上限）。
 - 依赖仅 OpenCV 的 `core / imgproc / imgcodecs / videoio` 四个模块，Ubuntu 22.04 系统包 `libopencv-dev` 即可满足。
