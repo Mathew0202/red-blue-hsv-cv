@@ -1,0 +1,17 @@
+# 构建产物
+build/
+build-msvc/
+
+# 编辑器与系统临时文件
+.vscode/
+.idea/
+*.o
+*.obj
+*.exe
+*.log
+
+# 结果目录中的临时中间文件（正式结果需提交，不要在本地清理时误删）
+result/*.tmp
+input/*.mp4
+result/*.mp4
+*.zip
